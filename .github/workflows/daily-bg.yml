@@ -39,7 +39,7 @@ jobs:
           IMAGE_MODEL: ${{ vars.IMAGE_MODEL }}
           IMAGE_QUALITY: ${{ vars.IMAGE_QUALITY }}
           BG_DATE: ${{ github.event.inputs.date }}
-        run: python scripts/gen_bg.py
+        run: sed -i 's/\xc2\xa0/ /g' scripts/gen_bg.py && python scripts/gen_bg.py
 
       - name: 저장소에 올리기
         run: |
