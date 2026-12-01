@@ -1,0 +1,29 @@
+{
+  "summary": "전국은 대체로 맑고 낮에는 포근하겠으나 이른 새벽에는 전라권과 제주도 중심으로 비 또는 눈이 내려 일부 지역에서 눈이 쌓이거나 도로가 젖을 수 있습니다. 아침 기온은 3~5℃, 낮 기온은 지역에 따라 11~20℃로 큰 편차가 있으니 해안과 산지의 강한 바람과 높은 물결에 유의하세요. ([weather.go.kr](https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_day_202611291700_108.pdf?utm_source=openai#page=1))",
+  "kind": "sun",
+  "scenes": {
+    "01_cover": "Luminous late-November morning over a broad Korean river valley with the city skyline kept low along the bottom edge and Namsan Tower small on a low hill, frosted branches framing only the upper-left corner; the center and upper two-thirds glow with a clean pale blue and warm peach sky, bright and mostly empty.",
+    "02_issue": "Pastel sky symbolizing the day’s main issue, with only delicate frosted grasses and a few icy twigs along the left and right edges and bottom corners, a few faint raindrops traced near the right edge to suggest early coastal showers, while the broad central space remains luminous and airy with soft bokeh light.",
+    "03_map_am": "A morning map background with a bright empty center reserved for a white map silhouette, frost-covered small trees and distant low mountains placed only at the far left and right edges and along the bottom, and a pale blue to soft peach morning sky filling the very bright, uncluttered middle to emphasize clear daytime weather.",
+    "04_map_pm": "Afternoon map scene showing a different region with warm amber sunset tones in the outer margins, tall golden reeds limited to the lower-left and lower-right corners, low hills near the bottom horizon, and the central area left bright and empty to host an overlaid map, hinting at clearing skies and mild late-afternoon warmth.",
+    "05_temps": "Close-up temperature-themed background with only a tight cluster of late-autumn leaves and frosted twigs entering from the upper-left corner and left edge, the remainder a soft creamy bokeh glow that evokes mild daytime warmth and chilly mornings, keeping the large central area bright and uncluttered for clear numeric overlays.",
+    "06_life": "Coastal life scene suggesting elevated seas and gusty winds with a white lighthouse and a few jagged rocks placed only at the far right edge and gentle waves along the bottom edge, while the center remains a calm bright sky filled with warm light and thin clouds, signaling mild daytime weather but rougher sea conditions nearshore.",
+    "07_outfit": "Outfit suggestion still life with a cream knit scarf tucked into the lower-left corner and a steaming ceramic mug on the lower-right corner, a small wool hat subtly curled at the right edge, and the large central area flooded with sunlit window glow, conveying chilly mornings yet comfortably warm afternoons for layered clothing choices.",
+    "08_greet": "Warm morning greeting card scene by a window with sheer curtains glowing only at the left edge and a small vase of dried branches at the lower-right corner, the rest of the frame filled with soft golden light and creamy bokeh that creates a calm, bright central space perfect for a friendly weather greeting and a cup of tea."
+  },
+  "date": "20261129",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-01T17:35:38.346778+09:00"
+}
