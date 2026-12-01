@@ -1,0 +1,29 @@
+{
+  "summary": "오늘(2026년 11월 30일) 중북부 지역은 대체로 흐리고 밤에 경기북동부와 강원 북부 내륙·산지에 곳에 따라 약한 비가 내리겠습니다. 남부지방과 제주도는 가끔 구름많고 전국 낮 기온은 평년보다 포근해 13~22℃ 안팎으로 예상됩니다. 동해안은 대기가 매우 건조하고 일부 산지에 강한 바람과 화재 주의가 필요하며, 국외 미세먼지 유입으로 대기 질 악화 우려가 있습니다. ([weather.go.kr](https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_day_202611301700_108.pdf?utm_source=openai#page=1))",
+  "kind": "cloudy",
+  "scenes": {
+    "01_cover": "A wide photographic view of a Korean city and distant hills under an overcast gray sky, low clouds diffusing soft cool light across rooftops and muted streets, damp pavements reflecting a hint of earlier drizzle, with a bare winter tree branch framing the upper left corner like a natural vignette, quiet and atmospheric.",
+    "02_issue": "A symbolic atmospheric scene showing the weather issue: a rugged east coast cliff under a pale, windy sky, tall dry grasses bending to the gusts and a spray of sea mist carried inland, dark low clouds rolling in from the horizon, a slender bare branch entering from the upper left as a framing element, dramatic yet documentary.",
+    "03_map_am": "An expansive rural morning panorama for a morning map background: misty lowlands and distant mountains under a cool, muted overcast dawn, soft gray-blue tones and flattened contrast, fields showing dampness from light drizzle, very simple central negative space for overlaying map elements, calm and uncluttered photographic composition.",
+    "04_map_pm": "A tranquil late-afternoon lakeside scene for an afternoon map: a calm inland lake beneath an overcast, dimming sky, reeds and marsh grasses along the near shore slightly ruffled by breeze, reflective water with subtle gray tones and low contrast, warm amber hints suppressed by cloud cover, composed for a simple map overlay.",
+    "05_temps": "A close macro still life of autumnal plant detail conveying regional temperatures: damp red-brown maple leaves with tiny water droplets and soft frost-like sheen, creamy neutral bokeh background, shallow depth of field and soft diffused light, gentle color saturation that suggests mild daytime warmth but cool mornings, simple and elegant for temperature graphics.",
+    "06_life": "A lifestyle weather background showing a Korean coastline and lighthouse under a gray, gusty sky: choppy deep-blue waves hitting dark rocky shore, white spray visible and wind-ruffled sea grass on the cliff, overcast light flattening shadows and emphasizing brisk coastal conditions, no people or text, photographic and observational in tone.",
+    "07_outfit": "A cozy indoor still life by a window for outfit guidance: a sun-dimmed sill with a folded light jacket and compact umbrella beside a ceramic mug, soft gray daylight filtering through a thin cloud-filtered sky, subtle steam rising from the drink, warm textures balanced against the cool, overcast outdoor light—inviting and practical without people.",
+    "08_greet": "A simple serene morning greeting card scene: a quiet wooden table by a cloud-muted window, a small vase with dried twigs, soft diffused gray light and a gentle, uncluttered blurred landscape beyond, minimal composition and warm interior tones that contrast the cool cloudy morning outside, calm and hopeful photographic mood."
+  },
+  "date": "20261130",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-01T17:01:01.882556+09:00"
+}
