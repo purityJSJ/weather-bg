@@ -1,0 +1,29 @@
+{
+  "summary": "전국이 가끔 구름 많다가 오전부터 차차 맑아지겠고 낮 기온은 평년보다 높아 남부를 중심으로 낮 최고 12~20도로 포근하겠습니다. 동해안과 일부 해상은 대기가 매우 건조하고 강한 바람이 불어 산불과 해상 안전에 각별히 유의해야 합니다. 일부 지역에서는 미세먼지 농도가 일시적으로 '나쁨' 수준을 보이겠습니다. ([weather.go.kr](https://www.weather.go.kr/w/forecast/notice.do?stnId=108&utm_source=openai))",
+  "kind": "sun",
+  "scenes": {
+    "01_cover": "A wide panoramic photograph of a broad Korean landscape under a crisp late-autumn sky, sunlight breaking through thinning morning clouds, distant hills and lowlands illuminated by warm low-angle light, subtle haze along the horizon hinting at lingering fine dust, overall calm and expansive composition emphasizing clear-to-partly-cloudy conditions and gentle winter warmth.",
+    "02_issue": "An evocative image of a windswept eastern coastline with coarse grasses bending under gusty wind, spray lifted from choppy sea, a wide shoreline under bright sky, land appearing unusually dry with sun-bleached vegetation and cracked soil patches, a stark visual reminder of heightened fire risk and hazardous wind-driven conditions along the coast today.",
+    "03_map_am": "A serene, minimal morning aerial view suitable for an inset map backdrop: soft pale-blue sky with thin veil of clouds retreating, muted low-contrast coastal and inland shapes, gentle sunlit highlights on fields and rooftops, center area deliberately empty and uncluttered to allow overlay, overall low texture and calming tonal palette representing a tranquil morning.",
+    "04_map_pm": "A calm afternoon map background showing a quiet river valley from a low oblique angle, warm slanting light softening gentle cloud edges as skies clear, simplified silhouettes of hills and agricultural plots, neutral muted colors and minimal contrast so the central map overlay remains readable, evoking the gentle warmth of a mild December afternoon.",
+    "05_temps": "A simple, seasonal landscape for regional temperature overlays: low-texture fields edged by bare and partially-leaved trees, frost-free earth warmed by soft sunlight, long shadows stretching across a quiet country lane, subdued color palette and flat visual texture providing space for numeric temperature labels while conveying a mild early winter day.",
+    "06_life": "A calm street-level photograph of an ordinary urban sidewalk at mid-morning with empty benches, a closed bicycle leaned against a lamp post, mild sunlight casting soft warmth on clean pavements, distant low-rise buildings under clearing skies, minimal detail and low contrast so the scene reads as a neutral everyday-weather backdrop without people or signage.",
+    "07_outfit": "A quiet still-life composition showing a light wool jacket draped over a wooden chair beside a folded thin scarf and leather gloves, a pair of low boots placed neatly on a muted floor, soft natural light from a window suggesting a comfortably mild, slightly breezy day, low texture backdrop and no personal items or visible labels.",
+    "08_greet": "A warm, inviting morning card-style scene with soft golden light spilling over a simple wooden table, a small ceramic mug steaming gently beside a folded linen napkin, blurred pale-blue sky seen through a distant window, minimal composition and gentle tones evoking a peaceful, comforting start to a pleasantly mild December day."
+  },
+  "date": "20261201",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-01T16:28:41.310384+09:00"
+}
