@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""아침 날씨 카드 8장용 GPT 배경 만들기 (GitHub Actions에서 실행) · 이슬묘 날씨 매거진 포토 스타일"""
+"""아침 날씨 카드 8장용 GPT 배경 만들기 (GitHub Actions에서 실행)
+
+1) 웹 검색이 되는 OpenAI 모델로 오늘 한국 날씨 요약 + 카드 8장 장면 문장(JSON)
+2) GPT 이미지 모델로 8장 생성 → 1080x1080 JPG로 bg/YYYYMMDD/ 에 저장
+   01_cover 02_issue 03_map_am 04_map_pm 05_temps 06_life 07_outfit 08_greet
+한 장이 실패해도 나머지는 계속 만듭니다. 실패한 카드는 Claude 쪽에서 기존 사진으로 대신해요.
+"""
 import base64, io, json, os, re, sys, time
 from datetime import datetime
 from pathlib import Path
@@ -13,8 +19,8 @@ if not KEY:
     sys.exit("OPENAI_API_KEY가 없어요. 저장소 Settings → Secrets and variables → Actions에 넣어 주세요.")
 
 TEXT_MODEL = os.environ.get("TEXT_MODEL") or "gpt-5-mini"
-IMAGE_MODEL = (os.environ.get("IMAGE_MODEL") or "").strip()
-IMAGE_QUALITY = os.environ.get("IMAGE_QUALITY") or "medium"
+IMAGE_MODEL = (os.environ.get("IMAGE_MODEL") or "").strip()   # 비우면 계정에서 쓸 수 있는 최신 이미지 모델 자동 선택
+IMAGE_QUALITY = os.environ.get("IMAGE_QUALITY") or "medium"   # low / medium / high
 API = "https://api.openai.com/v1"
 H = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
 
@@ -25,38 +31,44 @@ DATE_KO = f"{day.year}년 {day.month}월 {day.day}일 {'월화수목금토일'[d
 OUT = Path("bg") / YMD
 OUT.mkdir(parents=True, exist_ok=True)
 
+# 카드별 장면 기준 + '이슬묘 날씨 매거진 스타일' 예시(그날 날씨에 맞게 바꿔 씀)
+# v2(2026-12-01): 밝고 따뜻한 반일러스트풍, 사물은 가장자리에만, 가운데 60%는 밝게 비움
 CARDS = [
-    ("01_cover",  "표지: 오늘 날씨를 한눈에 보여 주는 넓은 한국 도시·시골 풍경(하늘·빛·비/눈/구름이 잘 드러나게), 왼쪽 위에서 나뭇가지가 액자처럼 들어옴",
-     "A beautiful winter sunrise over Seoul, Namsan Seoul Tower in the distance, snow-covered tree branches framing the upper left corner, warm orange and pink sky, peaceful city skyline"),
-    ("02_issue",  "핵심 이슈: 오늘 가장 큰 날씨 이슈(한파·비·눈·미세먼지·강풍·큰 일교차 등)를 상징하는 하늘·풍경, 왼쪽 위에서 가지가 들어옴",
-     "Soft pastel blue winter sky, delicate white clouds illuminated by warm morning sunlight, frost-covered branches entering from the upper left, dreamy atmospheric landscape"),
-    ("03_map_am", "지도(오전) 배경: 오늘 아침 분위기의 넓은 시골 들판과 먼 산, 가운데가 비고 단순함",
-     "Frost-covered countryside, delicate white winter trees, distant rolling mountains, pale blue sky transitioning into a soft peach sunrise, tranquil Korean winter morning"),
-    ("04_map_pm", "지도(오후) 배경: 오늘 오후·해 질 녘 분위기의 호수·강과 갈대, 03과 다른 장소·구도",
-     "Golden sunset over a peaceful lake, tall golden reeds in the foreground, reflective water surface, distant winter mountains, warm amber sunlight"),
-    ("05_temps",  "지역별 기온 배경: 계절 식물(잎·가지·열매)의 접사, 부드러운 보케, 얕은 심도",
-     "Close-up of vivid orange and red maple leaves with delicate frost, soft golden sunlight passing through, beautiful creamy bokeh background, shallow depth of field, macro nature photography"),
-    ("06_life",   "생활 날씨 배경: 한국의 해안·등대·항구나 거리 등 오늘 생활 이슈(바람·물결·미세먼지·건조 등)가 느껴지는 풍경, 사람 없이",
-     "A beautiful Korean winter coastline, white lighthouse on rocky shore, deep blue ocean waves crashing against dark coastal rocks, bright blue sky with soft clouds, crisp atmosphere"),
-    ("07_outfit", "옷차림 배경: 햇살 드는 창가의 아늑한 정물(니트·머그컵·목도리 등 오늘 날씨에 맞는 소품), 사람 없이",
-     "Cozy winter still life beside a sunlit window, warm knitted blanket, ceramic mug, gentle steam rising from hot drink, warm golden afternoon light, inviting lifestyle magazine photography"),
-    ("08_greet",  "인사 카드 배경: 따뜻하고 포근한 아침 창가나 고요한 풍경, 부드러운 빛, 아주 단순함",
-     "Quiet warm morning by a window, soft golden light on a wooden table, a small vase with dried winter branches, blurred calm landscape outside, gentle and peaceful"),
+    ("01_cover",  "표지: 오늘 날씨를 한눈에 보여 주는 한국 풍경. 도시 스카이라인·강은 아래쪽 가장자리에 낮게, 나뭇가지는 왼쪽 위 모서리에만. 가운데와 위쪽은 밝게 빛나는 하늘",
+     "Luminous winter sunrise over the Han River and Seoul, Namsan Tower small on a low hill, the skyline kept low along the bottom edge, frosted branches framing only the upper-left corner, glowing peach and lavender sky filling the bright, empty center"),
+    ("02_issue",  "핵심 이슈: 오늘 가장 큰 날씨 이슈를 상징하는 하늘. 서리 낀 가지·풀은 왼쪽·오른쪽 가장자리에만, 가운데는 밝은 하늘",
+     "Soft pastel sky with gentle sunbeams, frosted branches and sparkling ice crystals only along the left and right edges and bottom corners, a luminous, airy, nearly empty center with soft bokeh glow"),
+    ("03_map_am", "지도(오전) 배경: 가운데에 흰 지도가 올라가므로 서리 나무·먼 산은 왼쪽·오른쪽 끝과 아래쪽에만, 가운데는 아주 밝고 비어 있게",
+     "Frost-covered white trees standing only at the far left and right edges, low distant mountains along the bottom, sparkling snowy field at the bottom edge, pale blue to soft peach morning sky filling a very bright, empty center"),
+    ("04_map_pm", "지도(오후) 배경: 03과 다른 장소. 황금빛 갈대는 왼쪽 아래·오른쪽 아래 모서리에만, 해와 노을빛은 가장자리 쪽, 가운데는 밝고 비어 있게",
+     "Golden sunset glow over a calm lake, tall glowing golden reeds only in the lower-left and lower-right corners, low hills on the horizon near the bottom, warm amber and cream light filling a bright, empty center"),
+    ("05_temps",  "지역별 기온 배경: 계절 잎·가지 접사는 왼쪽 위·왼쪽 가장자리에만, 나머지는 크림빛 보케",
+     "Close-up of glowing golden-orange leaves with delicate frost entering only from the upper-left corner and left edge, the rest a soft creamy warm bokeh glow, bright and airy, shallow depth of field"),
+    ("06_life",   "생활 날씨 배경: 등대·바위·파도 같은 오늘 생활 이슈가 느껴지는 해안을 오른쪽 가장자리와 아래쪽에만, 가운데는 밝은 하늘과 잔잔한 빛",
+     "Bright Korean coastline, a white lighthouse on rocks at the far right edge, gentle sparkling waves along the bottom edge, soft luminous sky with light clouds filling the empty center, fresh and clear"),
+    ("07_outfit", "옷차림 배경: 니트·목도리·머그컵 같은 오늘 날씨 소품을 왼쪽 아래·오른쪽 아래 모서리에만, 가운데는 햇살 드는 밝은 창가 빛",
+     "Cozy still life with a cream cable-knit sweater in the lower-left corner and a steaming ceramic mug with pinecones in the lower-right corner, warm golden window light and soft bokeh filling the bright, empty center"),
+    ("08_greet",  "인사 카드 배경: 따뜻한 아침 창가. 커튼·마른 가지 화병 같은 소품은 양옆 가장자리에만, 가운데는 부드러운 빛",
+     "Warm, gentle morning by a window, sheer curtain glowing at the left edge, a small vase of dried winter branches at the lower-right corner, soft golden light and creamy bokeh filling a calm, bright, empty center"),
 ]
 
-MASTER_STYLE = """Create a premium seasonal weather magazine background photograph.
-Square composition, 1:1 aspect ratio. Photorealistic editorial photography,
-beautiful Korean seasonal landscape, cinematic lighting with soft natural sunlight
-(golden-hour warmth when the weather allows; on rainy, snowy or overcast days use soft diffused light with gentle warm highlights),
-delicate atmospheric depth, realistic textures, refined color grading, sophisticated photography composition.
-Warm and elegant seasonal mood. High-end lifestyle magazine aesthetic.
-The image must be suitable as a background for a professional weather news card.
-Keep the central area relatively calm and visually uncluttered, allowing text and information panels to be placed on top later.
+# 공통 스타일: 저장소 맨 위에 style.txt가 있으면 그 내용을 씀(코드 수정 없이 바꾸기)
+MASTER_STYLE = """Create a luminous, dreamy seasonal weather card background in a soft, polished semi-illustrated style
+(like a glowing digital painting blended with photography, not a plain documentary photo).
+Square composition, 1:1 aspect ratio. Bright, high-key, warm and cheerful: golden sunlight glow, soft sunbeams,
+sparkling frost or dew, creamy bokeh, gentle pastel palette (peach, cream, honey gold, soft sky blue, lavender).
+Never gloomy, dark, muddy or grey. Even on rainy, snowy or overcast days keep the picture bright and pretty:
+show the weather through gentle details (light rain streaks or falling snowflakes near the edges, soft puffy clouds)
+with warm light still breaking through.
+FRAME COMPOSITION (most important): place all detailed subjects (branches, leaves, reeds, buildings, rocks, objects)
+only along the outer edges and corners of the square, like a decorative frame. Keep the central 60% of the image
+soft, bright, airy and almost empty (glowing sky, light mist or soft bokeh) so white text panels can sit there.
+The center should be the lightest part of the image.
 No text, no typography, no letters, no numbers, no logos, no watermark, no icons, no frames, no borders,
 no graphic panels, no UI elements, no people, no faces."""
 _style_file = Path("style.txt")
 STYLE = _style_file.read_text(encoding="utf-8").strip() if _style_file.exists() and _style_file.read_text(encoding="utf-8").strip() else MASTER_STYLE
-CALM = "Keep it especially simple and softly lit, with lower saturation and little fine detail, because text boxes will cover most of the image."
+CALM = "White text panels will cover most of the center, so keep the center especially bright, smooth and empty, and keep every detailed subject at the very edges and corners."
 CALM_CARDS = {"03_map_am", "04_map_pm", "05_temps", "06_life", "07_outfit", "08_greet"}
 
 
@@ -90,9 +102,10 @@ def get_scenes():
 }}
 장면 문장(영어, 각 40~70단어) 규칙:
 {guide}
-- 예시는 '이슬묘 날씨 매거진 포토 스타일'의 구도·색감 참고용이에요. 예시의 구도와 분위기는 살리되, 하늘·빛·눈/비/구름·계절감은 반드시 오늘 실제 날씨로 바꾸세요(예: 비 오는 날이면 일출 대신 비에 젖은 풍경과 부드러운 흐린 빛, 눈이 없으면 눈 대신 서리나 마른 풀).
-- 모두 사진풍, 글자·숫자·간판·인물·얼굴·로고 없음.
-- 03~08은 위에 반투명 글자 박스가 올라가므로 복잡한 무늬나 강한 대비 없이 차분하고 단순한 배경.
+- 예시는 '이슬묘 날씨 매거진 스타일'의 구도·색감 참고용이에요. 가장자리 배치와 밝고 따뜻한 색감은 꼭 지키고, 계절감과 날씨 표현은 오늘 실제 날씨로 바꾸세요(예: 비 오는 날이면 가장자리 쪽 가벼운 빗줄기와 물방울, 그래도 구름 사이로 따뜻한 빛. 눈이 없으면 눈 대신 서리나 마른 풀).
+- 화면이 어둡거나 칙칙한 회색이 되면 안 돼요. 흐린 날도 밝은 크림빛·파스텔 하늘로.
+- 자세한 사물(나무, 가지, 잎, 건물, 바위, 소품)은 반드시 가장자리와 모서리에만 두고, 가운데 60%는 밝고 비어 있게. 장면 문장에 어느 가장자리에 무엇을 둘지 적으세요.
+- 글자·숫자·간판·인물·얼굴·로고 없음.
 - 오늘 실제 날씨(비/눈/맑음/흐림, 계절, 시간대)에 맞출 것. 8장이 서로 다른 장면이 되게."""
     for attempt in range(2):
         try:
@@ -106,6 +119,7 @@ def get_scenes():
         except Exception as e:
             print(f"날씨 요약 실패({attempt + 1}): {e}", file=sys.stderr)
             time.sleep(5)
+    # 실패하면 계절만 반영한 기본 장면으로 계속
     season = {12: "early winter", 1: "winter", 2: "late winter"}.get(day.month, "season-appropriate")
     base = f"a calm {season} morning in Korea"
     return {"summary": "(날씨 요약 실패: 기본 장면 사용)", "kind": "",
@@ -116,13 +130,14 @@ PREFER = ["gpt-image-2", "gpt-image-1.5", "gpt-image-1", "gpt-image-1-mini", "da
 
 
 def pick_image_models():
+    """계정에서 쓸 수 있는 이미지 모델 목록(좋은 순서). IMAGE_MODEL이 있으면 맨 앞."""
     found = []
     try:
         r = requests.get(f"{API}/models", headers=H, timeout=60)
         ids = [m["id"] for m in r.json().get("data", [])]
         imgs = [i for i in ids if i.startswith("gpt-image") or i.startswith("dall-e")]
         print("쓸 수 있는 이미지 모델:", imgs or "(목록에 없음)")
-        others = [i for i in imgs if i not in PREFER]
+        others = sorted([i for i in imgs if i not in PREFER], key=lambda i: (not i.startswith("gpt-image"), i), reverse=False)
         newest_first = sorted([i for i in others if i.startswith("gpt-image")], reverse=True) + [i for i in others if not i.startswith("gpt-image")]
         found = [m for m in PREFER if m in imgs] + newest_first
     except Exception as e:
@@ -148,6 +163,7 @@ def _gen(model, prompt):
 
 
 def make_image(prompt):
+    # 모델이 없다는 오류면 다음 모델로 넘어가고, 되는 모델을 찾으면 계속 그 모델을 씀
     while True:
         model = MODELS[0]
         r = _gen(model, prompt)
@@ -177,7 +193,7 @@ def main():
     for k, _, _ in CARDS:
         f = OUT / f"{k}.jpg"
         if f.exists() and f.stat().st_size > 20000:
-            ok.append(k); continue
+            ok.append(k); continue          # 수동 재실행 때 이미 만든 사진은 건너뜀
         prompt = f"{STYLE}\n\nScene: {data['scenes'][k]}" + (f"\n{CALM}" if k in CALM_CARDS else "")
         for attempt in range(2):
             try:
