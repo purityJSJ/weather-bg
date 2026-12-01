@@ -1,0 +1,56 @@
+name: 아침 날씨 GPT 배경 만들기
+
+on:
+  schedule:
+    # 매일 새벽 4시 23분(한국시간) = 전날 19:23 UTC. 12월 2일~8일(한국시간) 7일만 돌아요.
+    - cron: "23 19 1-7 12 *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "날짜(YYYYMMDD, 비우면 한국시간 오늘)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-bg
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 준비물 설치
+        run: pip install requests pillow
+
+      - name: 날씨 요약 → 장면 문장 → GPT 이미지 8장
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TEXT_MODEL: ${{ vars.TEXT_MODEL }}
+          IMAGE_MODEL: ${{ vars.IMAGE_MODEL }}
+          IMAGE_QUALITY: ${{ vars.IMAGE_QUALITY }}
+          BG_DATE: ${{ github.event.inputs.date }}
+        run: python scripts/gen_bg.py
+
+      - name: 저장소에 올리기
+        run: |
+          git config user.name "weather-bg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bg
+          if git diff --cached --quiet; then
+            echo "새로 올릴 사진이 없어요"; exit 0
+          fi
+          git commit -m "bg: $(ls -t bg | head -1) GPT 배경"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
