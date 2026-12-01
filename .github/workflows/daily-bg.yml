@@ -50,7 +50,9 @@ jobs:
             echo "새로 올릴 사진이 없어요"; exit 0
           fi
           git commit -m "bg: $(ls -t bg | head -1) GPT 배경"
+          git checkout -- .
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && break
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
             sleep 5
           done
+          exit 1
