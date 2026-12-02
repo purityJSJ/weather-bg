@@ -1,0 +1,29 @@
+{
+  "summary": "오늘(2026-12-02)은 전국적으로 구름 많은 날씨에서 차차 흐려지며, 제주와 전남·광주에서 오전에 비가 시작되어 낮~오후에 수도권·충청 등으로 확대되겠습니다. 아침 기온은 전날보다 5~10℃가량 떨어져 중부내륙 일부는 0℃ 내외이고 낮 기온은 지역별로 12~20℃로 일교차가 매우 크겠습니다. 동해안은 대기가 매우 건조해 산불·화재에 유의해야 합니다. ([weather.go.kr](https://www.weather.go.kr/w/forecast/overall/short-term.do?stnId=108%29&utm_source=openai))",
+  "kind": "rain",
+  "scenes": {
+    "01_cover": "Luminous, pale-gray morning over the Han River with the low city skyline kept along the bottom edge, gentle raindrops streaking only near the right edge and a small bridge silhouette low at center-left, frosted branches framing the upper-left corner, the bright, empty center filled with soft pearly light and airy cloud tones.",
+    "02_issue": "Soft, wide sky showing today’s key issue: a luminous cloud band with faint drizzle, frosted grass and sparse leaves only along the left and right edges, thin rain streaks and scattered water droplets near the right-hand margin, and a clear, bright center with soft bokeh that emphasizes the humid, unsettled atmosphere.",
+    "03_map_am": "A clean, very bright map-style morning background with a white central map area, frost-touched trees and low distant hills only at the far left and right edges and along the bottom, light mist and a few raindrops near the lower-right corner, and a pale blue-to-cream sky filling the spacious, empty center.",
+    "04_map_pm": "Afternoon map background with warm, muted cloud glow toward the outer edges, tall golden reeds only in the lower-left and lower-right corners, a soft amber sunset hint near the edges, scattered rain ripples at the bottom edge, and a clear, bright center intended to host a weather map overlay without clutter.",
+    "05_temps": "Close-up of seasonal twigs and a single frosted leaf entering only from the upper-left corner and left edge, the remainder a creamy, warm bokeh representing temperature differences, subtle wet sheen along the right edge to suggest recent rain, and a luminous empty center that reads as a calm, readable temperature panel.",
+    "06_life": "A coastal lifestyle scene with a small white lighthouse and rocky outcrop placed only at the far right edge, gentle wet waves and glossy rocks along the lower edge, faint rain streaks and scattered sea spray near the right-bottom corner, and a calm, bright sky filling the empty central area to evoke daily routine outdoors.",
+    "07_outfit": "Cozy still life for daily outfit choice with a knit scarf and wool hat placed only in the lower-left corner and a steaming ceramic mug with a small saucer in the lower-right corner, light rain droplets on the right edge, and warm sunlight-like cream bokeh filling the bright, empty center by a window.",
+    "08_greet": "Warm morning-window greeting with sheer curtain and a vase of dried branches only at the left and right edges, a faint trail of raindrops on the right-side glass, soft golden-pastel light and creamy bokeh filling the calm, empty center, conveying a gentle indoor moment despite the wet, changeable weather outside."
+  },
+  "date": "20261202",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-02T09:35:11.814752+09:00"
+}
