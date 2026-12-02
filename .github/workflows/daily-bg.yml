@@ -2,8 +2,12 @@ name: 아침 날씨 GPT 배경 만들기
 
 on:
   schedule:
-    # 매일 새벽 4시 23분(한국시간) = 전날 19:23 UTC. 12월 2일~8일(한국시간) 7일만 돌아요.
-    - cron: "23 19 1-7 12 *"
+    # 한국시간 3:07, 3:37, 4:13, 4:47, 5:17에 시도 (12월 2일~8일)
+    - cron: "7 18 1-7 12 *"
+    - cron: "37 18 1-7 12 *"
+    - cron: "13 19 1-7 12 *"
+    - cron: "47 19 1-7 12 *"
+    - cron: "17 20 1-7 12 *"
   workflow_dispatch:
     inputs:
       date:
@@ -25,14 +29,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 오늘 사진이 이미 있는지 확인
+        id: chk
+        env:
+          IN_DATE: ${{ github.event.inputs.date }}
+        run: |
+          D="${IN_DATE:-$(TZ=Asia/Seoul date +%Y%m%d)}"
+          N=$(ls bg/$D/*.jpg 2>/dev/null | wc -l)
+          echo "날짜 $D, 이미 있는 사진 $N장"
+          if [ "$N" -ge 8 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
+
       - uses: actions/setup-python@v5
+        if: steps.chk.outputs.skip != '1'
         with:
           python-version: "3.12"
 
-      - name: 준비물 설치
+      - name: 필요한 것 설치
+        if: steps.chk.outputs.skip != '1'
         run: pip install requests pillow
 
       - name: 날씨 요약 → 장면 문장 → GPT 이미지 8장
+        if: steps.chk.outputs.skip != '1'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TEXT_MODEL: ${{ vars.TEXT_MODEL }}
@@ -42,6 +59,7 @@ jobs:
         run: sed -i 's/\xc2\xa0/ /g' scripts/gen_bg.py && python scripts/gen_bg.py
 
       - name: 저장소에 올리기
+        if: steps.chk.outputs.skip != '1'
         run: |
           git config user.name "weather-bg-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
