@@ -1,0 +1,29 @@
+{
+  "summary": "2026년 12월 3일(목) 전국은 대체로 흐리다가 오전에 곳곳으로 비가 내리겠고 낮(12~15시)에 대부분 그치겠습니다. 기온은 지역별로 차가 있으나 서울·중부는 낮 기온이 비교적 포근한 편(약 10~21℃), 강원 동해안·산지와 일부 경북 동해안은 기온이 낮거나 산지에 눈이 섞일 가능성이 있습니다. 또한 전국에 강한 바람이 불고 동해안을 중심으로 대기가 매우 건조해 해상과 산불·안전사고에 유의가 필요합니다. ([weather.go.kr](https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_day_202612030500_108.pdf?utm_source=openai#page=1))",
+  "kind": "rain",
+  "scenes": {
+    "01_cover": "Luminous winter morning over a Korean city and river, the skyline and river kept low along the bottom edge, frosted bare branches framing only the upper-left corner, light raindrops and wet street reflections confined to the left and right edges, while the central and upper sixty percent glow with warm pale blue and peach light, bright and empty.",
+    "02_issue": "Soft dramatic sky illustrating today's key issue of gusty winds and dry air, wind-swept tall grasses and a few frost-bitten twigs placed only along the left and right edges and bottom corners, faint streaks of rain near those margins, and the large central area left bright, airy, and nearly empty to emphasize the clear luminous sky and hazard focus.",
+    "03_map_am": "Morning map-style backdrop for an AM forecast with a very bright empty center reserved for a white map overlay, frost-covered trees and low distant mountains placed only at the far left and right edges and bottom, subtle rainy mist and small raindrops decorating the side margins, and a pale blue to soft grey morning sky filling the uncluttered, luminous center.",
+    "04_map_pm": "Afternoon map scene showing clearing skies with warm amber and cream light filling a bright empty center where a white map would sit, tall golden reeds placed only in the lower-left and lower-right corners, low hills along the bottom edge, and the sun and gentle sunset glow staying near the margins, leaving the central area luminous and uncluttered as skies brighten.",
+    "05_temps": "Close-up temperature background with shallow depth of field: late-autumn leaves with a hint of frost appear only from the upper-left corner and left edge, the rest a soft creamy warm bokeh suggesting mild daytime warmth after morning rain, bright and airy, center kept empty for temperature labels, no text or people, just calm luminous light conveying regional temperature contrasts.",
+    "06_life": "Coastal daily-life scene hinting at today's marine risk: a white lighthouse perched on rocks at the far right edge only, choppy waves and spray along the bottom edge, raindrops and wind-streaks confined to the side margins, while the generous central area remains luminous and clear with soft pastel sky, conveying caution for boats and coastal activities without cluttering the center.",
+    "07_outfit": "Practical rainy-day outfit still life with items only in the lower corners: a compact navy umbrella and lightweight raincoat tucked into the lower-left corner, a steaming ceramic mug and wool scarf placed only in the lower-right corner, bright window-like sunlight and soft pastel bokeh filling the center to suggest a damp morning turning milder toward afternoon.",
+    "08_greet": "Warm morning greeting by a bright window with sheer curtain and a small vase of dried branches placed at the left and right edges only, a few subtle rain droplets clinging to the glass near the margins, and a soft warm light filling the calm, empty center—inviting and clear as the skies are expected to brighten later in the day."
+  },
+  "date": "20261203",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-03T06:48:03.043675+09:00"
+}
