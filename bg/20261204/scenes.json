@@ -1,0 +1,29 @@
+{
+  "summary": "오늘(2026-12-04)은 고기압의 영향으로 전국 대부분이 대체로 맑겠으나 아침에 기온이 큰 폭으로 떨어지겠습니다. 이른 새벽(00~03시)에는 강원 동해안·산지와 경북 동해안에 비(높은 산지는 눈) 내리는 곳이 있고, 충청권·전북 등에는 새벽~오전 짙은 안개가 끼는 곳이 있어 교통에 유의해야 합니다. 동해중부·남부해상에는 강풍·높은 물결 특보가 이어집니다. ([weather.go.kr](https://www.weather.go.kr/w/repositary/xml/wrn/pdf/fax_wcmt_202612031620_108_13.pdf?utm_source=openai#page=1))",
+  "kind": "sun",
+  "scenes": {
+    "01_cover": "Luminous winter morning over the Han River, the Seoul skyline kept low along the bottom edge and a small Namsan tower on a low hill; delicate frosted branches appear only in the upper-left corner, while the bright, empty center and upper two-thirds glow with soft peach and pale blue sunlight, clear and airy.",
+    "02_issue": "Soft, crystalline sky symbolizing the main issue: cold dawn and patchy coastal precipitation; frosted grasses and a few ice crystals sit only along the left and right edges and lower corners, while the vast, luminous center remains empty and bright with long, cold sunbeams breaking through high, thin clouds.",
+    "03_map_am": "Morning map background with a bright empty center for a white map; frost-covered trees and low distant ridges are confined to the far left and right edges and the bottom edge, while a pale blue to peach early-morning sky fills the very bright center, suggesting clear daytime but cold early hours with valley fog pockets at edges.",
+    "04_map_pm": "Afternoon map scene at a different location: warm amber sun near the edges, golden reeds present only in the lower-left and lower-right corners, low hills along the bottom, and a bright, empty center that suggests clear afternoon sunshine after a cold, foggy morning, with soft cream and light amber tones around the margins.",
+    "05_temps": "Close-up seasonal texture for temperature display: glowing, frost-tipped winter leaves and delicate bare twigs appear only in the upper-left corner and along the left edge, while the remainder is a soft creamy bokeh glow representing sharp morning-to-daytime temperature contrast and bright, dry air filling the center.",
+    "06_life": "Coastal life-weather frame showing a calm winter shoreline: a small white lighthouse and rocky outcrop appear only at the far right edge, gentle sparkling waves along the bottom edge, and a broad luminous sky in the empty center, conveying clear daytime conditions but chilly sea air and lingering early fog near the coast edges.",
+    "07_outfit": "Outfit guidance still life with winter accessories: a cream knit scarf tucked into the lower-left corner and a steaming mug on a saucer placed only in the lower-right corner; the rest is a bright sunny window glow filling the center, suggesting dressing warmly for a cold morning that warms noticeably by afternoon.",
+    "08_greet": "Warm morning greeting card scene by a window: sheer curtain and a small vase of dried winter branches sit only along the left and right edges, while a soft golden light and creamy bokeh fill the calm, bright center, evoking a crisp clear day after a cold, fog-prone dawn."
+  },
+  "date": "20261204",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-04T04:34:08.100888+09:00"
+}
