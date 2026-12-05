@@ -1,0 +1,29 @@
+{
+  "summary": "오늘(2026-12-05)은 기압골의 영향으로 전국에 차차 비가 확대되겠고, 곳에 따라 강하고 많은 비와 함께 돌풍·천둥·번개가 예상됩니다. 기온은 평년보다 다소 높은 편으로 낮 최고는 내륙에서 약 10~12℃, 아침 최저는 4~7℃로 예상되며 해상과 연안에는 풍랑·강풍 특보가 발표되어 안전에 유의해야 합니다. ([weather.go.kr](https://www.weather.go.kr/w/special-report/list.do?kind=cmt&stn=108&utm_source=openai))",
+  "kind": "rain",
+  "scenes": {
+    "01_cover": "Luminous, rain-diffused sky over the Han River and Seoul, the low city skyline kept along the bottom edge with Namsan Tower small on a distant low hill; delicate vertical rain streaks and water droplets are visible only along the far left and right edges, frosted branches frame just the upper-left corner, while the central sixty percent remains bright and empty.",
+    "02_issue": "Brooding storm sky signaling today's main issue of heavy rain and strong gusts, with dynamic cloud bands and distant thunderclouds kept near the upper-right and upper-left edges; wet grass and bent reeds appear only at the left and right margins and lower corners, while the large, luminous center stays relatively empty to emphasize open sky and pending rainfall.",
+    "03_map_am": "Pale morning map backdrop with a bright white map occupying the center, frost-touched trees and low distant mountains placed only at the far left and right edges and along the bottom, light drizzle streaks and small wet pebble reflections limited to the margins, and a soft pale-blue to gray dawn sky filling the empty, luminous center.",
+    "04_map_pm": "Afternoon map scene showing a blank, bright center reserved for overlay, tall golden reeds and wet marsh grasses confined to the lower-left and lower-right corners, distant low hills near the bottom edge, mottled amber and steel-gray light hugging the margins as late-day sun peeks through rain-smeared clouds, leaving the center calm and luminous.",
+    "05_temps": "Temperature panel backdrop with a soft creamy bokeh center, a close-up of rain-darkened autumn leaves and droplets appearing only from the upper-left corner and along the left edge, subtle steam and mist hints near the lower edge to suggest mild-for-season temperatures, the remainder a warm neutral glow suitable for overlaying regional numbers.",
+    "06_life": "Coastal life scene evoking today's wet conditions with a sturdy white lighthouse and slick black rocks positioned only at the far right edge, choppy rain-swept waves along the bottom edge, spray and wet driftwood confined to lower-right corner, while the central area remains bright and airy with a pale, rain-filtered sky.",
+    "07_outfit": "Outfit still life showing practical rainy-day items: a folded waterproof coat in the lower-left corner and a closed compact umbrella and warm ceramic mug at the lower-right corner, small puddle reflections and a few scattered umbrella droplets at the margins, while the central sixty percent is filled with soft, sunless window light and creamy bokeh.",
+    "08_greet": "Morning greeting card scene by a rain-misted window with sheer curtains glowing at the left edge and a small vase of damp dried branches at the lower-right corner, tiny bead-like raindrops only along the side margins, a soft, warm diffuse light filling the calm, empty center that invites a slow, cozy start to the day."
+  },
+  "date": "20261205",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-05T09:57:50.330893+09:00"
+}
