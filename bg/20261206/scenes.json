@@ -1,0 +1,29 @@
+{
+  "summary": "오늘(2026년 12월 6일)은 전국이 대체로 흐리고 곳곳에 비가 오겠습니다. 특히 남부지방과 제주도는 돌풍과 천둥·번개를 동반한 많은 비가 예상되며 강원 북부 높은 산지에는 비 또는 눈이 섞이는 곳이 있겠습니다. 아침 기온은 서울 8.5℃ 등 대체로 7~19℃, 낮 기온은 지역에 따라 약 11~18℃로 예상되며 강풍과 해상 높은 물결에 유의하세요. ([weather.go.kr](https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_day_202612060500_108.pdf?utm_source=openai#page=1))",
+  "kind": "rain",
+  "scenes": {
+    "01_cover": "Luminous rain-washed Han River panorama with the city skyline kept low along the bottom edge, delicate wet branches framing only the upper-left corner, light raindrops visible only along the left and right edges, and the central and upper areas left bright and empty with a soft pearly sky suggesting thin cloud breaks and distant drizzle.",
+    "02_issue": "Moody yet luminous sky portraying the main issue: low rain-cloud streaks near the horizons while only the far left and right edges show wind-bent grasses and streaking raindrops, the center remains airy and bright with a soft cream-pastel glow, hinting at sudden heavy downpours and isolated thunder far over the hills.",
+    "03_map_am": "Morning map background designed for a white map overlay at the center; rain-slick low mountains and wet leafless trees stand only at the far left and right edges and along the bottom, faint mist hugging the lower edge, and a pale cool-blue to soft cream morning sky filling a very bright, empty center for clear legend placement.",
+    "04_map_pm": "Afternoon map scene with a bright empty center for overlay; golden, rain-darkened reeds appear only in the lower-left and lower-right corners, low distant hills near the bottom, warm amber and cream light hugging the edges toward sunset, and gentle rain streaks tracing toward the borders while the center remains luminous and uncluttered.",
+    "05_temps": "Temperature panel backdrop with a close-up of damp late-autumn leaves and delicate wet twigs entering only from the upper-left corner and along the left edge, the rest a soft creamy warm bokeh glow with pale reflective highlights suggesting recent rain, bright and airy with shallow depth of field for clear regional temperature overlays.",
+    "06_life": "Coastal life-weather scene showing a luminous bright center and a white lighthouse perched on wet rocks at the far right edge, gentle rain-stippled waves along the bottom edge, damp sea grass only at the lower-right corner, and soft diffuse light filling the empty middle, evoking chilled, rain-scented sea air and cautious travel mood.",
+    "07_outfit": "Outfit still life for a rainy winter day with a folded cozy knit hat and waterproof scarf tucked into the lower-left corner and a closed dark umbrella plus a steaming ceramic mug at the lower-right corner, warm window light and creamy bokeh filling the bright, empty center, suggesting layered clothing and readiness for cool rain and damp streets.",
+    "08_greet": "Warm morning greeting-card scene by a rain-speckled window with a sheer curtain glowing at the left edge and a small vase of dried branches at the lower-right corner, tiny raindrops and faint streaks appearing only along the side edges, and a calm soft golden light and creamy bokeh filling the bright, empty center for a cozy welcome."
+  },
+  "date": "20261206",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-06T09:03:09.361374+09:00"
+}
