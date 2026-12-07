@@ -1,0 +1,29 @@
+{
+  "summary": "오늘(2026-12-07) 전국은 대체로 흐리고 대부분 지역에 비가 오겠습니다. 강원 북부 높은 산지에는 비 또는 눈이 섞이는 곳이 있겠고, 남부지방과 제주도는 돌풍과 천둥·번개를 동반한 시간당 강한 비가 예상됩니다. 낮 기온은 서울 10~12°C, 남부는 12~16°C 내외로 평년보다 비교적 높은 편이며, 강풍과 해상 풍랑·너울 유의가 필요합니다. ([weather.go.kr](https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_day_202612070500_108.pdf?utm_source=openai#page=1))",
+  "kind": "rain",
+  "scenes": {
+    "01_cover": "Luminous, wide view of a Korean city framed by a low skyline along the bottom edge and a gentle river kept low at the lower border; faint raindrops and wet reflections appear only near the lower-right and lower-left edges, frosted branches tucked into the upper-left corner, while the center and upper two-thirds glow with a bright, pastel rainy sky.",
+    "02_issue": "A clear airy sky as the main focus with thin rain streaks and wind-blown grass only along the left and right edges; on the right edge a battered reed hints at gusts, on the left edge frosted twig silhouettes, and the central space remains luminous and empty, suggesting a dominant issue of strong wind and scattered heavy showers across the region.",
+    "03_map_am": "Morning map background with a very bright, empty center for an overlayed white map; frost-tipped low hills and distant ridges sit only at the far left and right edges, damp reeds and wet pavement along the bottom edge, and a pale blue to creamy sky occupying the open central area to convey a mostly rainy morning with clear mapping space.",
+    "04_map_pm": "Afternoon map background showing a bright empty center for a forecast overlay, warm amber sunset tones pushed toward the edges; tall golden reeds appear only in the lower-left and lower-right corners, low hills near the bottom edge, and soft cloud-lit sky around the sides suggesting evening showers persisting especially in southern and coastal regions.",
+    "05_temps": "Close-up composition for temperature legend with seasonal leaves and twig details only in the upper-left and left edges, the remainder a creamy bokeh wash; subtle wet droplets along the left margin and a soft warm haze across the center evoke mild daytime temperatures, pale sunlight breaking through high clouds and filling the bright, airy center.",
+    "06_life": "Coastal life scene with a rocky shore, a small white lighthouse and choppy waves placed only at the far right edge and along the bottom edge, wind-swept seaweed and spray tucked to the lower-right corner, while the central area remains a calm luminous sky, conveying stormy seas and high waves offshore but an uncluttered midframe.",
+    "07_outfit": "Still life for outfit advice with a damp knit scarf and a steaming mug positioned only in the lower-left and lower-right corners, droplets on the fabric edges and a folded raincoat hinted along the right edge; a bright window-like light fills the center, warm and pastel, suggesting dressing warmly but prepared for rain and gusts today.",
+    "08_greet": "Warm morning greeting by a bright window with sheer curtains and a small vase of dried branches placed only at the left and right edges, faint rain streaks visible near the side frames and a soft golden glow filling the empty center; the scene feels welcoming yet advises caution as wind and showers continue outside."
+  },
+  "date": "20261207",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-07T09:11:11.460904+09:00"
+}
