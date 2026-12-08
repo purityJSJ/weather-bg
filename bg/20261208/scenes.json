@@ -1,0 +1,29 @@
+{
+  "summary": "오늘(2026년 12월 8일)은 전국 대부분이 대체로 흐리고 곳곳에 비가 오겠습니다. 특히 동해안과 강원 산지는 비와 함께 산간에 눈이 섞여 내릴 가능성이 있고, 수도권과 충청권은 낮까지 가끔 비가 이어지겠습니다. 기온은 평년보다 높아 낮 최고 7~17도 내외로 예상되며 해상에는 풍랑특보가 발효되어 항해·조업과 안전에 유의해야 합니다. ([weather.go.kr](https://www.weather.go.kr/w/forecast/notice.do?stnId=109&utm_source=openai))",
+  "kind": "rain",
+  "scenes": {
+    "01_cover": "Luminous overcast morning over the Han River with the low Seoul skyline kept along the bottom edge, frosted bare branches placed only in the upper-left corner, a thin strip of mist hugging the river at the lower edge, and a bright, empty cream-and-pale-blue sky filling the generous center with subtle rain streaks hinted at the far margins.",
+    "02_issue": "Soft luminous sky with gentle beams in the bright center, frosted twigs and dewy grasses arranged only along the left and right edges, faint rain filaments and silver droplets tracing the margins, and an airy pale-blue core that visually communicates the main issue: persistent coastal and mountain showers with pockets of heavier rain moving through the region.",
+    "03_map_am": "Morning map-style composition with a bright empty center reserved for a white map, frost-tipped trees and low distant mountains placed only at the far left and right edges and along the bottom edge, a narrow band of wet field at the lower margin, and a pale creamy sky in the center suggesting morning drizzle and scattered showers along coastal and eastern areas.",
+    "04_map_pm": "Late-afternoon map background with warm amber light near the sides, golden reeds confined to the lower-left and lower-right corners, low hills at the bottom edge, sun and sunset tones grazing the edges while the central area remains bright and empty for a centered white map, and faint slanted rain bands hugging the horizon toward the margins to imply afternoon showers shifting eastward.",
+    "05_temps": "Close-up temperature-themed scene featuring damp autumn leaves and a frost-kissed twig only in the upper-left corner and along the left edge, the remainder a soft creamy warm bokeh glow, a cool bluish tint appearing subtly at the far right edge to hint at colder mountain temperatures, and a bright, empty center conveying mild daytime warmth despite wet conditions.",
+    "06_life": "Coastal life scene showing a white lighthouse and rocky outcrop positioned only at the far right edge and along the bottom edge, choppy foamy waves and spray limited to the lower margin, distant rain curtains touching the right horizon, and a calm bright center of pale sky that evokes a rainy seaside day with rough seas and active marine warnings off the coast.",
+    "07_outfit": "Indoor still life for outfit guidance with a folded waterproof coat placed only in the lower-left corner and a closed umbrella and rubber boot tray only in the lower-right corner, tiny raindrops beading along the edges, warm windowlight and soft creamy bokeh filling the empty central area to suggest cozy indoor warmth against the wet, breezy day outside.",
+    "08_greet": "Warm morning greeting by a rain-speckled window, sheer curtain and a small vase of dried branches confined to the left and right edges, a few water droplets and light streaks along the margins, and a gentle warm glow filling the bright empty center to offer a calm, reassuring welcome despite the rainy weather beyond the glass."
+  },
+  "date": "20261208",
+  "text_model": "gpt-5-mini",
+  "image_model": "gpt-image-2",
+  "made": [
+    "01_cover",
+    "02_issue",
+    "03_map_am",
+    "04_map_pm",
+    "05_temps",
+    "06_life",
+    "07_outfit",
+    "08_greet"
+  ],
+  "failed": [],
+  "generated_at": "2026-12-08T15:09:35.799142+09:00"
+}
